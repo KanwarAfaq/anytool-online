@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict'
+import { wageRates, wageYearAt } from '../src/lib/minimumWage.js'
+assert.deepEqual(wageRates[2026], {monthly:29500,hourly:196})
+assert.deepEqual(wageRates[2027], {monthly:30900,hourly:205})
+assert.equal(wageYearAt(new Date('2026-12-31T15:59:59.999Z')), 2026)
+assert.equal(wageYearAt(new Date('2026-12-31T16:00:00.000Z')), 2027)
 import { laborInsurance, nhi, salaryTax, takeHome, overtime, employerCost } from '../src/lib/calculators.js'
 import { tools } from '../src/data/tools.js'
 import { readFile } from 'node:fs/promises'
