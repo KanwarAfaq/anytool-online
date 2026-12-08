@@ -35,6 +35,13 @@ export const officialSources = {
     verified: '2026-09-20',
     summary: 'Effective January 1, 2026: NT$29,500 monthly and NT$196 hourly.'
   },
+  minimumWage2027: {
+    title: '2027 Taiwan Minimum Wage',
+    authority: 'Ministry of Labor',
+    url: 'https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/',
+    verified: '2026-12-08',
+    summary: 'Effective January 1, 2027: NT$30,900 monthly and NT$205 hourly.'
+  },
   overtimeRules: {
     title: 'Taiwan Overtime Pay Rules',
     authority: 'Ministry of Labor',
@@ -217,7 +224,7 @@ export const toolSourceKeys = {
   'nhi': ['nhi2026'],
   'income-tax': ['incomeTax2026'],
   'overtime-pay': ['overtimeRules'],
-  'minimum-wage': ['minimumWage2026'],
+  'minimum-wage': ['minimumWage2026', 'minimumWage2027'],
   'severance-pay': ['severanceRules'],
   'annual-leave': ['annualLeaveRules'],
   'wage-converter': ['overtimeRules'],

@@ -7,6 +7,7 @@ import { toolRefs } from '../data/externalRefs'
 import Seo from '../components/Seo'
 import { takeHome, laborInsurance, nhi, salaryTax, overtime, employerCost, severancePay, annualLeaveDays, wageConvert, money } from '../lib/calculators'
 import { supabase, logToolEvent, saveFavorite } from '../lib/supabase'
+import { wageRates, wageYearAt } from '../lib/minimumWage.js'
 import { useI18n } from '../i18n'
 import IdPhotoTool from '../components/tools/IdPhotoTool'
 import ElderCareTool from '../components/tools/ElderCareTool'
@@ -66,8 +67,12 @@ function LaborTool({slug}){
  </div>
 }
 
+const belowHourlyMinimum = {en:'Below hourly minimum','zh-TW':'低於時最低工資',ar:'أقل من الحد الأدنى بالساعة',ur:'کم از کم فی گھنٹہ اجرت سے کم'}
+const wageYearLabels = {en:'Rate year','zh-TW':'適用年度',ar:'سنة الأجر',ur:'اجرت کا سال'}
 function MoneyTool({slug}){
- const {t}=useI18n()
+ const {t,lang}=useI18n()
+ const [wageYear,setWageYear]=useState(wageYearAt)
+ const wage=wageRates[wageYear]
  const [salary,setSalary]=useState(50000),[deps,setDeps]=useState(0),[weekday,setWeekday]=useState(2),[rest,setRest]=useState(0),[months,setMonths]=useState(13)
  const [annualIncome,setAnnualIncome]=useState(720000),[spouseAnnual,setSpouseAnnual]=useState(0),[taxDeps,setTaxDeps]=useState(0),[hourly,setHourly]=useState(200)
  let rows=[]
@@ -76,7 +81,7 @@ function MoneyTool({slug}){
  if(slug==='nhi'){const r=nhi(salary,deps);rows=[[t('nhiBracket'),'NT$ '+money(r.bracket)],[t('employeeNhi'),'NT$ '+money(r.premium)]]}
  if(slug==='income-tax'){const r=salaryTax(annualIncome,spouseAnnual,taxDeps);rows=[[t('taxableIncome'),'NT$ '+money(r.taxable)],[t('annualTax'),'NT$ '+money(r.tax)],[t('monthlyTax'),'NT$ '+money(r.tax/12)]]}
  if(slug==='overtime-pay'){rows=[[t('overtimePay'),'NT$ '+money(overtime(salary,weekday,rest))]]}
- if(slug==='minimum-wage'){rows=[[t('monthlyMinimum'),'NT$ 29,500'],[t('hourlyMinimum'),'NT$ 196'],[t('monthlyStatus'),salary>=29500?t('aboveMinimum'):t('belowMinimum')],[t('hourlyStatus'),hourly>=196?t('aboveMinimum'):t('belowMinimum')]]}
+ if(slug==='minimum-wage'){rows=[[t('monthlyMinimum'),'NT$ '+money(wage.monthly)],[t('hourlyMinimum'),'NT$ '+money(wage.hourly)],[t('monthlyStatus'),salary>=wage.monthly?t('aboveMinimum'):t('belowMinimum')],[t('hourlyStatus'),hourly>=wage.hourly?t('aboveMinimum'):belowHourlyMinimum[lang]]]}
  if(slug==='employer-cost'){const r=employerCost(salary);rows=[[t('employerMonthlyCost'),'NT$ '+money(r.total)],[t('pension'),'NT$ '+money(r.pension)],[t('pensionWage'),'NT$ '+money(r.pensionWage)],[t('employerLabor'),'NT$ '+money(r.employerLabor+r.employerEmployment)],[t('employerNhi'),'NT$ '+money(r.employerNhi)]]}
  if(slug==='annual-salary'){rows=[[t('annualPackage'),'NT$ '+money(salary*months)],[t('average12'),'NT$ '+money(salary*months/12)]]}
 
@@ -92,7 +97,14 @@ function MoneyTool({slug}){
       {['take-home-pay','nhi'].includes(slug)&&<Num label={t('nhiDependents')} value={deps} onChange={setDeps} min={0}/>}
       {slug==='overtime-pay'&&<><Num label={t('weekdayHours')} value={weekday} onChange={setWeekday}/><Num label={t('restHours')} value={rest} onChange={setRest}/></>}
       {slug==='annual-salary'&&<Num label={t('paidMonths')} value={months} onChange={setMonths} step={0.5}/>}
-      {slug==='minimum-wage'&&<Num label={t('hourlyWage')} value={hourly} onChange={setHourly}/>}
+      {slug==='minimum-wage'&&<>
+        <label className="block space-y-1"><span className="text-sm font-semibold">{wageYearLabels[lang]}</span>
+          <select className="input w-full" value={wageYear} onChange={e=>setWageYear(Number(e.target.value))}>
+            <option value="2026">2026</option><option value="2027">2027</option>
+          </select>
+        </label>
+        <Num label={t('hourlyWage')} value={hourly} onChange={setHourly}/>
+      </>}
     </>}
    </div>
    <div className="card p-5"><h3 className="font-bold">{t('result')}</h3><div className="mt-4 grid gap-3 sm:grid-cols-2">{rows.map(([l,v])=><Result key={l} label={l} value={v}/>)}</div></div>
@@ -323,7 +335,7 @@ export default function ToolPage(){
  const reviewed=sourceKeys.map(k=>officialSources[k]?.verified).filter(Boolean).sort().at(-1)||'2026-09-20'
  const updated=tool.updatedAt||reviewed
  const reviewedLabel={en:'Reviewed against official sources','zh-TW':'已依官方來源查核',ar:'تمت المراجعة وفق المصادر الرسمية',ur:'سرکاری ذرائع کے مطابق جائزہ لیا گیا'}[lang]||'Reviewed against official sources'
- const seoTitle=seoTitleOverride(slug,lang)||(toolName(tool)+(regulated2026.has(slug)?' 2026':'')+' | AnyTool.online')
+ const seoTitle=seoTitleOverride(slug,lang)||(toolName(tool)+(regulated2026.has(slug)&&slug!=='minimum-wage'?' 2026':'')+' | AnyTool.online')
  const imageUrl='https://anytool.online/tool-art/'+slug+'.svg'
  const seoDescription=lang==='en'?(tool.seoDescription||tool.description):toolDescription(tool)
  const isBrowserLocal=Boolean(tool.localProcessing)||browserLocalSlugs.has(slug)

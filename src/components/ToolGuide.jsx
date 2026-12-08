@@ -17,7 +17,7 @@ const tips={
  'annual-leave':{en:['Enter completed years of service.','See statutory leave days (3 days after 6 months, up to 30).','Enter unused days to estimate payout at monthly wage ÷ 30.']},
  'wage-converter':{en:['Enter monthly wage to get hourly (÷ 240) and daily (÷ 30) wage.','Enter hourly wage to get the monthly equivalent (× 240).','Use the hourly figure as the base for overtime pay.']},
  'overtime-pay':{en:['Enter monthly salary and the overtime hours that actually apply.','Separate weekday and rest-day overtime so the correct multipliers are used.','Compare the estimate with your payroll record and the official labor rules.']},
- 'minimum-wage':{en:['Enter monthly and hourly pay separately.','Review each result against the current 2026 threshold.','Use the official source below when checking special employment arrangements.']},
+ 'minimum-wage':{en:['Enter monthly and hourly pay separately.','Choose 2026 or 2027. The 2027 rates apply from January 1, Taiwan time.','Use the official source below when checking special employment arrangements.']},
  'employer-cost':{en:['Enter monthly salary and NHI dependents where relevant.','Review salary, insurance, NHI and pension components separately.','Treat occupational-accident insurance as an additional variable cost because its rate depends on the employer.']},
  'image-compress':{en:['Upload a JPG, PNG or WebP image.','Adjust output format and quality while watching the resulting file size.','Download only after checking that text and fine detail still look acceptable.']},
  'pdf-merge':{en:['Choose two or more PDF files in the order you want them combined.','The files are merged locally in your browser.','Download the merged PDF and quickly verify page order before sharing it.']},

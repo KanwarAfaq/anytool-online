@@ -3,7 +3,7 @@
 const S = ' | AnyTool.online'
 const titles = {
   'income-tax': { en: 'Taiwan Salary Income Tax Calculator 2026' + S, 'zh-TW': '2026 台灣所得稅試算：年薪、免稅額與累進稅率' + S },
-  'minimum-wage': { en: 'Taiwan Minimum Wage 2026: NT$29,500/mo' + S, 'zh-TW': '2026 台灣最低工資：月薪 29,500、時薪 196 比較' + S },
+  'minimum-wage': { en: 'Taiwan Minimum Wage Checker: 2026 and 2027' + S, 'zh-TW': '台灣最低工資試算：2026 與 2027 月薪及時薪' + S },
   'dpi-calculator': { en: 'DPI Calculator: Pixels to Print Size' + S, 'zh-TW': 'DPI 計算器：像素與列印尺寸換算' + S },
   'labor-insurance': { en: 'Taiwan Labor Insurance Calculator 2026 (勞保費)' + S, 'zh-TW': '勞保費計算（台灣勞保）2026：勞保與就業保險試算' + S },
   'taiwan-elder-care': { en: 'Taiwan Elder Care Subsidy 2026 + Bed Finder' + S, 'zh-TW': '台灣老人照護補助與床位查詢 2026（最高 18 萬）' + S },
